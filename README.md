@@ -1,26 +1,57 @@
-![thumbnail-Desafio Java (1)](https://github.com/jacqueline-oliveira/3356-java-desafio-front/assets/66698429/6f1cf2db-ca91-493b-b37c-2c08ad2afc50)
+### 2. `README.md` atualizado do Front-end (HTML, CSS e JavaScript)
 
-# Front-end da aplicação: Frases clássicas de filmes e séries ScreenMatch
+```markdown
+# 🎬 ScreenFrases (Front-end)
 
-Essa é a aplicação Front-end que será utilizada no desafio proposto na última aula do curso.
+Interface web responsiva para o **ScreenFrases**, permitindo sortear citações icônicas de filmes e séries e gerenciar todo o catálogo através de um **Painel Administrativo autenticado**, integrado à API REST em Spring Boot.
 
-Para visualizar a mesma, após o download ou clone do projeto, abra-a com o VS Code
+🔗 **Acesse o projeto no ar:** [ScreenFrases na Vercel](https://screenfrases-front-diyzya8te-mateuscastelanis-projects.vercel.app)  
+🔗 **Repositório do Back-end:** [ScreenFrases API](https://github.com/Mateuscastelani/desafio-frases-aleatorias)  
+🔗 **Documentação da API (Swagger):** [Swagger UI](https://screenfrases-api.onrender.com/swagger-ui.html)
 
-Caso não possua, instale a extensão *Live Server*.
+---
 
-Feito isso, clique com o botão direito no arquivo **index.html** e escolha "Open with Live Server".
+## 📸 Preview da Aplicação
 
-A princípio, caso a sua API ainda não esteja desenvolvida, o conteúdo que você verá será esse abaixo:
+### Página Inicial (Sorteio de Frases)
+![Tela Inicial](./assets/home.png)
 
+### Painel Administrativo (Login, Busca e CRUD)
+![Painel Admin](./assets/admin.png)
 
-![image](https://github.com/jacqueline-oliveira/3356-java-desafio-front/assets/66698429/4b612a93-09d8-4376-8c30-8b18fbecd2fc)
+---
 
+## ✨ Funcionalidades
 
+* **Sorteio Dinâmico:** Consome a API via `fetch` para exibir frases aleatórias com poster, título e personagem.
+* **Fallback de Imagem:** Tratamento automático (`onerror`) caso o link de um poster esteja quebrado.
+* **Painel Administrativo (`admin.html`):**
+  * **Autenticação:** Tela de login com validação real na API (`/auth/validar`), persistência de sessão via `sessionStorage` e botão de logout.
+  * **Busca em Tempo Real:** Filtro instantâneo em memória por título, personagem ou texto da frase.
+  * **CRUD Completo:** Cadastro (`POST`), edição direta no formulário (`PUT`) e exclusão lógica com confirmação (`DELETE`).
+  * **Feedback Visual (UX):** Spinner de carregamento durante requisições à API e notificações **toast** (sucesso/erro) no lugar de alertas nativos.
+* **Design Responsivo:** Layout adaptado para desktop e dispositivos móveis.
 
-Após a finalização do desafio, seu projeto estará completo e a aplicação irá mostrar os dados, de forma similar à abaixo:
+---
 
+## 🛠️ Tecnologias Utilizadas
 
-![image](https://github.com/jacqueline-oliveira/3356-java-desafio-front/assets/66698429/bbd2799d-1360-4f0d-9330-f3a002c1a8c4)
+* **HTML5** semântico
+* **CSS3** (Flexbox, Grid, animações `@keyframes` e Media Queries)
+* **JavaScript (ES6+ Modules)** com `async/await`, `Fetch API` e `sessionStorage`
+* **Vercel** (hospedagem e deploy contínuo)
 
+---
 
-# Bom desafio!
+## 🚀 Como executar localmente
+
+1. Clone o repositório:
+   ```bash
+   git clone [https://github.com/Mateuscastelani/screenfrases-front.git](https://github.com/Mateuscastelani/screenfrases-frontD.git)
+
+2. Abra a pasta no VS Code.
+
+3. Inicie com a extensão Live Server (clique em Go Live no index.html).
+
+👨‍💻 Autor
+Desenvolvido por Mateus Castelani.
