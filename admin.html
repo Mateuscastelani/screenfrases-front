@@ -43,7 +43,17 @@
             </section>
 
             <section class="tabela-section">
-                <h2>Frases Cadastradas</h2>
+                <div class="tabela-header">
+                    <h2>Frases Cadastradas</h2>
+                    <input type="text" id="campo-busca" class="campo-busca" placeholder="🔍 Buscar por título, personagem ou frase...">
+                </div>
+
+                <!-- Spinner de carregamento -->
+                <div id="spinner" class="spinner-container" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Carregando frases...</p>
+                </div>
+
                 <div class="tabela-wrapper">
                     <table class="tabela-frases">
                         <thead>
@@ -64,5 +74,9 @@
     </main>
 
     <script type="module" src="./scripts/admin.js"></script>
+
+    <!-- Container das notificações Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
 </body>
 </html>

@@ -465,3 +465,94 @@ p {
   font-size: 14px;
   outline: none;
 }
+
+/* === MELHORIAS DE UX: BUSCA, SPINNER E TOAST === */
+
+.tabela-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.campo-busca {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(64, 158, 205, 0.6);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 14px;
+  min-width: 260px;
+  outline: none;
+}
+
+.campo-busca:focus {
+  border-color: #409ecd;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Spinner */
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+  gap: 12px;
+  color: #ccc;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #409ecd;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Notificações Toast */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.toast {
+  padding: 14px 20px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.sucesso {
+  background-color: #2e7d32;
+  border-left: 5px solid #66bb6a;
+}
+
+.toast.erro {
+  background-color: #c62828;
+  border-left: 5px solid #ef5350;
+}
