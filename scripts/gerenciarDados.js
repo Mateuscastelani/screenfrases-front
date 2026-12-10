@@ -1,61 +1,61 @@
 // URL base da sua API no Render
 const baseURL = 'https://screenfrases-api.onrender.com';
 
-// POST: Adicionar uma nova frase
-export async function adicionarFrase(novaFrase) {
-    try {
-        const resposta = await fetch(`${baseURL}/series/frases`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            // Converte o objeto JavaScript num texto JSON para o back-end
-            body: JSON.stringify(novaFrase)
-        });
-        
-        if (!resposta.ok) throw new Error('Erro ao adicionar a frase.');
-        
-        const dadosSalvos = await resposta.json();
-        console.log('Frase adicionada com sucesso:', dadosSalvos);
-        return dadosSalvos;
-    } catch (erro) {
-        console.error(erro);
-    }
+function getAuthHeaders() {
+    const token = sessionStorage.getItem('authToken');
+    return {
+        'Content-Type': 'application/json',
+        'Authorization': `Basic ${token}`
+    };
 }
 
-// PUT: Atualizar uma frase existente
-export async function atualizarFrase(id, fraseAtualizada) {
-    try {
-        const resposta = await fetch(`${baseURL}/series/frases/${id}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(fraseAtualizada)
-        });
-
-        if (!resposta.ok) throw new Error('Erro ao atualizar a frase.');
-        
-        const dadosAtualizados = await resposta.json();
-        console.log('Frase atualizada com sucesso:', dadosAtualizados);
-        return dadosAtualizados;
-    } catch (erro) {
-        console.error(erro);
+function verificarResposta(response) {
+    if (response.status === 401) {
+        sessionStorage.removeItem('authToken');
+        alert('Usuário ou senha inválidos. Faça login novamente.');
+        window.location.reload();
+        throw new Error('Não autorizado (401)');
     }
+    if (!response.ok) {
+        throw new Error(`Erro na requisição: ${response.status}`);
+    }
+    return response;
 }
 
-// DELETE: Apagar (exclusão lógica)
+export async function adicionarFrase(dados) {
+    const response = await fetch(`${baseURL}/series/frases`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(dados)
+    });
+    verificarResposta(response);
+    return response.json();
+}
+
+export async function atualizarFrase(id, dados) {
+    const response = await fetch(`${baseURL}/series/frases/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(dados)
+    });
+    verificarResposta(response);
+    return response.json();
+}
+
 export async function deletarFrase(id) {
-    try {
-        const resposta = await fetch(`${baseURL}/series/frases/${id}`, {
-            method: 'DELETE'
-        });
+    const response = await fetch(`${baseURL}/series/frases/${id}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders()
+    });
+    verificarResposta(response);
+}
 
-        if (!resposta.ok) throw new Error('Erro ao deletar a frase.');
-        
-        // O DELETE devolve 204 No Content, por isso não usamos resposta.json()
-        console.log(`Frase com ID ${id} apagada com sucesso.`);
-    } catch (erro) {
-        console.error(erro);
-    }
+export async function validarLogin(token) {
+    const response = await fetch(`${baseURL}/auth/validar`, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Basic ${token}`
+        }
+    });
+    return response.ok; // Retorna true se for 200 OK, false se for 401
 }

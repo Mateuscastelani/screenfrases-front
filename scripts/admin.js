@@ -1,84 +1,43 @@
-import getDados from './getDados.js';
-import { adicionarFrase, atualizarFrase, deletarFrase } from './gerenciarDados.js';
+import { adicionarFrase, atualizarFrase, deletarFrase, validarLogin } from './gerenciarDados.js';
 
-const form = document.getElementById('form-frase');
-const tabelaCorpo = document.getElementById('tabela-corpo');
-const btnSubmit = form.querySelector('button[type="submit"]');
+const loginSection = document.getElementById('login-section');
+const painelConteudo = document.getElementById('painel-conteudo');
+const formLogin = document.getElementById('form-login');
+const btnSair = document.getElementById('btn-sair');
 
-// Guarda o ID quando estivermos no modo de edição
-let idEmEdicao = null;
-
-// 1. READ: Busca todas as frases ativas e preenche a tabela
-async function carregarTabela() {
-    tabelaCorpo.innerHTML = '<tr><td colspan="4">Carregando frases...</td></tr>';
-
-    const frases = await getDados('/series/frases/todas');
-    tabelaCorpo.innerHTML = '';
-
-    if (!frases || frases.length === 0) {
-        tabelaCorpo.innerHTML = '<tr><td colspan="4">Nenhuma frase cadastrada.</td></tr>';
-        return;
-    }
-
-    frases.forEach(frase => {
-        const tr = document.createElement('tr');
-        tr.style.borderBottom = '1px solid rgba(255,255,255,0.2)';
-
-        tr.innerHTML = `
-            <td>${frase.id}</td>
-            <td>${frase.titulo}</td>
-            <td>${frase.personagem}</td>
-            <td class="acoes-btn">
-                <button class="btn-editar">Editar</button>
-                <button class="btn-apagar">Apagar</button>
-            </td>
-        `;
-        // botão Editar: joga os dados da linha de volta para o formulário
-        tr.querySelector('.btn-editar').addEventListener('click', () => {
-            document.getElementById('titulo').value = frase.titulo;
-            document.getElementById('frase').value = frase.frase;
-            document.getElementById('personagem').value = frase.personagem;
-            document.getElementById('poster').value = frase.poster;
-            
-            idEmEdicao = frase.id;
-            btnSubmit.textContent = 'Atualizar Frase';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // botão Apagar: chama a exclusão lógica
-        tr.querySelector('.btn-apagar').addEventListener('click', async () => {
-            if (confirm(`Deseja realmente apagar a frase de "${frase.titulo}"?`)) {
-                await deletarFrase(frase.id);
-                carregarTabela();
-            }
-        });
-
-        tabelaCorpo.appendChild(tr);
-    });
+function exibirPainel() {
+    loginSection.style.display = 'none';
+    painelConteudo.style.display = 'block';
+    btnSair.style.display = 'inline-block';
+    carregarTabela();
 }
 
-// 2. CREATE e UPDATE: Envia o formulário
-form.addEventListener('submit', async (event) => {
-    event.preventDefault(); // Evita que a página recarregue
+// Verifica se já está logado nesta aba
+if (sessionStorage.getItem('authToken')) {
+    exibirPainel();
+}
 
-    const dadosFrase = {
-        titulo: document.getElementById('titulo').value,
-        frase: document.getElementById('frase').value,
-        personagem: document.getElementById('personagem').value,
-        poster: document.getElementById('poster').value
-    };
+// Evento de Login com validação real na API
+formLogin.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const usuario = document.getElementById('login-usuario').value.trim();
+    const senha = document.getElementById('login-senha').value;
 
-    if (idEmEdicao) {
-        await atualizarFrase(idEmEdicao, dadosFrase);
-        idEmEdicao = null;
-        btnSubmit.textContent = 'Salvar Frase';
+    const token = btoa(`${usuario}:${senha}`);
+    const loginValido = await validarLogin(token);
+
+    if (loginValido) {
+        sessionStorage.setItem('authToken', token);
+        formLogin.reset();
+        exibirPainel();
     } else {
-        await adicionarFrase(dadosFrase);
+        alert('Usuário ou senha inválidos!');
     }
-
-    form.reset();
-    carregarTabela();
 });
 
-// Carrega a lista 
-carregarTabela();
+// Evento de Logout
+btnSair.addEventListener('click', () => {
+    sessionStorage.removeItem('authToken');
+    window.location.reload();
+});
+
